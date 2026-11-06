@@ -59,7 +59,7 @@
       black
       dockfmt
       jsbeautifier
-      nixfmt-classic
+      nixfmt
       pre-commit
       unstable.ruff
       rustfmt
