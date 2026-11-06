@@ -391,11 +391,16 @@ as the vCard NOTE property instead of the :NOTE: org property."
 ;; Agent Shell
 ;; -----------
 
+(defun my/agent-shell-dot-subdir (subdir)
+  "Move .agent-shell files to home dir instead of under the project."
+  (let* ((cwd (string-remove-suffix "/" (agent-shell-cwd)))
+         (sanitized (replace-regexp-in-string "/" "-" (string-remove-prefix "/" cwd))))
+    (expand-file-name subdir (locate-user-emacs-file (concat "agent-shell/" sanitized)))))
+
 (use-package! agent-shell
   :defer t
-  :init
-  (require 'acp)
-  (require 'agent-shell)
-  (require 'agent-shell-google)
   :config
-  (setq agent-shell-show-welcome-message nil))
+  (setq agent-shell-show-welcome-message nil)
+  (setopt agent-shell-preferred-agent-config 'copilot
+          agent-shell-dot-subdir-function #'my/agent-shell-dot-subdir)
+)
