@@ -14,7 +14,8 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     kyrat-src = {
-      url = "git+ssh://git@github.com/fsquillace/kyrat?ref=master&rev=47b57643d4743fe2c1f2bb783ad275e1f0693faf";
+      url =
+        "git+ssh://git@github.com/fsquillace/kyrat?ref=master&rev=47b57643d4743fe2c1f2bb783ad275e1f0693faf";
       flake = false;
     };
     claude-agent-acp-src = {
@@ -23,83 +24,78 @@
       flake = false;
     };
     simple-admin-src = {
-      url = "https://github.com/antialize/simple-admin/releases/download/v0.1.13/sadmin-client-osx.zip";
+      url =
+        "https://github.com/antialize/simple-admin/releases/download/v0.1.13/sadmin-client-osx.zip";
       flake = false;
     };
   };
 
   outputs = inputs@{ self, nix-darwin, nixpkgs-unstable, ... }: {
-    darwinConfigurations =
-      let
-        # Overlay to expose unstable packages and our custom sources
-        overlay-unstable = final: prev: {
-          unstable = import nixpkgs-unstable {
-            inherit (prev.stdenv.hostPlatform) system;
-            config.allowUnfree = true;
-          };
+    darwinConfigurations = let
+      # Overlay to expose unstable packages and our custom sources
+      overlay-unstable = final: prev: {
+        unstable = import nixpkgs-unstable {
+          inherit (prev.stdenv.hostPlatform) system;
+          config.allowUnfree = true;
+        };
 
-          kyrat = prev.stdenv.mkDerivation rec {
-            pname = "kyrat";
-            version = "1";
-            src = inputs.kyrat-src;
-            nativeBuildInputs = [ prev.installShellFiles ];
+        kyrat = prev.stdenv.mkDerivation rec {
+          pname = "kyrat";
+          version = "1";
+          src = inputs.kyrat-src;
+          nativeBuildInputs = [ prev.installShellFiles ];
 
-            installPhase = ''
-              install -D './lib/core.sh' "$out/lib/core.sh"
-              install -D './bin/kyrat' "$out/bin/kyrat"
-            '';
-          };
+          installPhase = ''
+            install -D './lib/core.sh' "$out/lib/core.sh"
+            install -D './bin/kyrat' "$out/bin/kyrat"
+          '';
+        };
 
-          claude-agent-acp = final.buildNpmPackage rec {
-            pname = "claude-agent-acp";
-            version = "0.40.0";
-            src = inputs.claude-agent-acp-src;
-            npmDepsHash = "sha256-sEZHjBgGUSd37IJV44NYKldyPKRHPfiXz0SPw2W6Zps=";
+        claude-agent-acp = final.buildNpmPackage rec {
+          pname = "claude-agent-acp";
+          version = "0.40.0";
+          src = inputs.claude-agent-acp-src;
+          npmDepsHash = "sha256-sEZHjBgGUSd37IJV44NYKldyPKRHPfiXz0SPw2W6Zps=";
 
-            meta = {
-              description =
-                "ACP-compatible coding agent powered by the Claude Agent SDK";
-              homepage =
-                "https://github.com/agentclientprotocol/claude-agent-acp";
-              license = final.lib.licenses.asl20;
-              mainProgram = "claude-agent-acp";
-            };
-          };
-
-          sadmin = prev.stdenv.mkDerivation {
-            pname = "simple-admin";
-            version = "v0.1.13";
-            src = inputs.simple-admin-src;
-            nativeBuildInputs = [ prev.installShellFiles ];
-            installPhase = ''
-              install -D './sadmin' "$out/bin/sadmin"
-            '';
-          };
-
-          browserpass = import ./browserpass-native-passage.nix {
-            pkgs = prev;
-            age-with-plugins = import ./age-with-plugins.nix { pkgs = prev; };
+          meta = {
+            description =
+              "ACP-compatible coding agent powered by the Claude Agent SDK";
+            homepage =
+              "https://github.com/agentclientprotocol/claude-agent-acp";
+            license = final.lib.licenses.asl20;
+            mainProgram = "claude-agent-acp";
           };
         };
 
-        shared-modules = [
-          inputs.mac-app-util.darwinModules.default
-          { nixpkgs.overlays = [ overlay-unstable ]; }
-          ./configuration.nix
-        ];
-      in
-      {
-        "mdm2" = nix-darwin.lib.darwinSystem {
-          modules = shared-modules ++ [
-            inputs.sops-nix.darwinModules.sops
-            ./private.nix
-          ];
+        sadmin = prev.stdenv.mkDerivation {
+          pname = "simple-admin";
+          version = "v0.1.13";
+          src = inputs.simple-admin-src;
+          nativeBuildInputs = [ prev.installShellFiles ];
+          installPhase = ''
+            install -D './sadmin' "$out/bin/sadmin"
+          '';
         };
-        "mdsc" = nix-darwin.lib.darwinSystem {
-          modules = shared-modules ++ [
-            ./scalgo.nix
-          ];
+
+        browserpass = import ./browserpass-native-passage.nix {
+          pkgs = prev;
+          age-with-plugins = import ./age-with-plugins.nix { pkgs = prev; };
         };
       };
+
+      shared-modules = [
+        inputs.mac-app-util.darwinModules.default
+        { nixpkgs.overlays = [ overlay-unstable ]; }
+        ./configuration.nix
+      ];
+    in {
+      "mdm2" = nix-darwin.lib.darwinSystem {
+        modules = shared-modules
+          ++ [ inputs.sops-nix.darwinModules.sops ./private.nix ];
+      };
+      "mdsc" = nix-darwin.lib.darwinSystem {
+        modules = shared-modules ++ [ ./scalgo.nix ];
+      };
+    };
   };
 }

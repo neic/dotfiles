@@ -3,11 +3,9 @@
 
 { pkgs, age-with-plugins }:
 
-let
-  ageBin = "${age-with-plugins}/bin/age";
-in
+let ageBin = "${age-with-plugins}/bin/age";
 
-pkgs.browserpass.overrideAttrs (oldAttrs: {
+in pkgs.browserpass.overrideAttrs (oldAttrs: {
   postPatch = (oldAttrs.postPatch or "") + ''
     substituteInPlace helpers/helpers.go \
       --replace-fail \
