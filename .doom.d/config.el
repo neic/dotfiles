@@ -401,6 +401,6 @@ as the vCard NOTE property instead of the :NOTE: org property."
   :defer t
   :config
   (setq agent-shell-show-welcome-message nil)
-  (setopt agent-shell-preferred-agent-config 'copilot
+  (setopt agent-shell-preferred-agent-config 'opencode
           agent-shell-dot-subdir-function #'my/agent-shell-dot-subdir)
 )

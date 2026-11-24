@@ -139,6 +139,8 @@
       dive
       (pkgs.docker_29.override { clientOnly = true; })
       unstable.github-copilot-cli
+      unstable.opencode
+      unstable.opencode-desktop
       (python314.withPackages (_: config.my.pythonPackages))
     ];
 
