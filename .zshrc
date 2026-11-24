@@ -70,6 +70,10 @@ fi
 alias ls='ls --color=always --classify'
 alias ll='ls --color=always -l'
 
+ns() {
+  nix shell "${@/#/nixpkgs#}"
+}
+
 sa () {
   if ! sadmin auth --no-prompt; then
     SADMIN_PASS="$(passage scalgo/sadmin.scalgo.com | head -n1)" sadmin auth || return
@@ -284,8 +288,11 @@ turn_on_contexts() {
 preexec_functions+=(turn_on_contexts)
 
 set_contexts() {
-    if [[ -v IN_NIX_SHELL ]]; then
-        eval PR_NIX='${MAGENTA}󱄅${IN_NIX_SHELL:0:1}\(${NO_COLOR}${NIX_SHELL_PACKAGES}${MAGENTA}\)\ '
+    if [[ "$PATH" == */nix/store/* ]]; then
+        local nix_pkgs=(${(u)${${${${(M)path:#/nix/store/*}#/nix/store/*-}%%/bin}%%-[0-9]*}})
+        eval PR_NIX='${MAGENTA}󱄅\(${NO_COLOR}${nix_pkgs}${MAGENTA}\)\ '
+    else
+        PR_NIX=''
     fi
     if [[ $CTX_KUBE ]]; then
       if command kubectl config current-context &> /dev/null; then
