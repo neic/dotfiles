@@ -240,6 +240,18 @@
     environment.variables = { SHELL = "${pkgs.zsh}/bin/zsh"; };
 
     nixpkgs.config.allowUnfree = true;
+    # Workaround for slow dotnet compilation https://github.com/NixOS/nixpkgs/issues/584390
+    nixpkgs.overlays = [
+      (f: p: {
+        dotnetCorePackages = p.dotnetCorePackages.overrideScope (
+          f: p: {
+            sdk_8_0 = p.sdk_8_0-bin;
+            runtime_8_0 = p.runtime_8_0-bin;
+            runtime_9_0 = p.runtime_9_0-bin;
+          }
+        );
+      })
+    ];
     system.stateVersion = 6;
     nix.extraOptions = ''
       experimental-features = nix-command flakes
