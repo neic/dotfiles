@@ -198,6 +198,14 @@
     '(1 "=s" "Skip gitlab pipeline" "--push-option=ci.skip"))
   (transient-append-suffix 'magit-push "=s"
     '(1 "=m" "Create MR" "--push-option=merge_request.create"))
+
+  (defun my/magit-read-worktree-directory (prompt commit)
+    "Read a worktree directory as a sibling of the main worktree."
+    (let ((base (file-name-directory
+                 (directory-file-name (caar (magit-list-worktrees))))))
+      (read-directory-name prompt base nil nil
+                           (and commit (string-replace "/" "-" commit)))))
+  (setq magit-read-worktree-directory-function #'my/magit-read-worktree-directory)
   )
 (use-package magit-lfs)
 (use-package magit-prime)
