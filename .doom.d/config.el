@@ -413,5 +413,7 @@ as the vCard NOTE property instead of the :NOTE: org property."
   :config
   (setq agent-shell-show-welcome-message nil)
   (setopt agent-shell-preferred-agent-config 'opencode
-          agent-shell-dot-subdir-function #'my/agent-shell-dot-subdir)
-)
+          agent-shell-dot-subdir-function #'my/agent-shell-dot-subdir
+          agent-shell-session-restore-verbosity 'full
+          )
+  )
