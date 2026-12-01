@@ -43,6 +43,7 @@
       'doom-one-light))
 
 (setq doom-vibrant-brighter-comments t)
+(setq doom-vibrant-brighter-modeline t)
 (setq doom-one-light-brighter-comments t)
 (custom-set-faces!
   `(corfu-default :background ,(doom-color 'base2))
