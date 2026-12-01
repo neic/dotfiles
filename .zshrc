@@ -282,7 +282,9 @@ turn_on_contexts() {
 preexec_functions+=(turn_on_contexts)
 
 set_contexts() {
-    if [[ "$PATH" == */nix/store/* ]]; then
+    if [[ -n "$DIRENV_DIR" && -n "$IN_NIX_SHELL" ]]; then
+        eval PR_NIX='${MAGENTA}󱄅\(${NO_COLOR}${${name:-nix}%-env}${MAGENTA}\)\ '
+    elif [[ "$PATH" == */nix/store/* ]]; then
         local nix_pkgs=(${(u)${${${${(M)path:#/nix/store/*}#/nix/store/*-}%%/bin}%%-[0-9]*}})
         eval PR_NIX='${MAGENTA}󱄅\(${NO_COLOR}${nix_pkgs}${MAGENTA}\)\ '
     else

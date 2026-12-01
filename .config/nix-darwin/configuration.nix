@@ -232,6 +232,11 @@
 
     security.pam.services.sudo_local.touchIdAuth = true;
 
+    programs.direnv = {
+      enable = true;
+      silent = true;
+    };
+
     programs.zsh = {
       enable = true;
       enableCompletion = false; # compinit is called from .zshrc
