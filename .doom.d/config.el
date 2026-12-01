@@ -399,6 +399,9 @@ as the vCard NOTE property instead of the :NOTE: org property."
 ;; Agent Shell
 ;; -----------
 
+(map! :leader
+      :desc "Agent shell" "o c" #'agent-shell)
+
 (defun my/agent-shell-dot-subdir (subdir)
   "Move .agent-shell files to home dir instead of under the project."
   (let* ((cwd (string-remove-suffix "/" (agent-shell-cwd)))
