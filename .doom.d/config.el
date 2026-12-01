@@ -408,6 +408,13 @@ as the vCard NOTE property instead of the :NOTE: org property."
          (sanitized (replace-regexp-in-string "/" "-" (string-remove-prefix "/" cwd))))
     (expand-file-name subdir (locate-user-emacs-file (concat "agent-shell/" sanitized)))))
 
+(defun my/agent-shell-add-to-workspace-h ()
+  "Add agent-shell buffers to the current Doom workspace and project."
+  (doom-mark-buffer-as-real-h)
+  (setq-local list-buffers-directory default-directory)
+  (when (bound-and-true-p persp-mode)
+    (persp-add-buffer (current-buffer) (get-current-persp) nil nil)))
+
 (use-package! agent-shell
   :defer t
   :config
@@ -416,4 +423,5 @@ as the vCard NOTE property instead of the :NOTE: org property."
           agent-shell-dot-subdir-function #'my/agent-shell-dot-subdir
           agent-shell-session-restore-verbosity 'full
           )
+  (add-hook! 'agent-shell-mode-hook #'my/agent-shell-add-to-workspace-h)
   )
