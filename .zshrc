@@ -74,12 +74,6 @@ ns() {
   nix shell "${@/#/nixpkgs#}"
 }
 
-sa () {
-  if ! sadmin auth --no-prompt; then
-    SADMIN_PASS="$(passage scalgo/sadmin.scalgo.com | head -n1)" sadmin auth || return
-  fi
-  ~/.ssh/load_key.sh
-}
 alias dive='DOCKER_HOST="$(docker context inspect --format='{{.Endpoints.docker.Host}}')" dive'
 
 if [ $(uname) = "Darwin" ]; then

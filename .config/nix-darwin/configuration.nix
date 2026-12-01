@@ -131,7 +131,6 @@
       kubectl
       kubectx
       opentofu
-      sadmin
 
       # Programming
       unstable.claude-agent-acp

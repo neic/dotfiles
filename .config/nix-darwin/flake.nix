@@ -85,16 +85,20 @@
 
       shared-modules = [
         inputs.mac-app-util.darwinModules.default
-        { nixpkgs.overlays = [ overlay-unstable ]; }
+        inputs.sops-nix.darwinModules.sops
+        {
+          nixpkgs.overlays = [ overlay-unstable ];
+          nixpkgs.hostPlatform = "aarch64-darwin";
+        }
         ./configuration.nix
+        ./scalgo.nix
       ];
     in {
       "mdm2" = nix-darwin.lib.darwinSystem {
-        modules = shared-modules
-          ++ [ inputs.sops-nix.darwinModules.sops ./private.nix ];
+        modules = shared-modules ++ [{ system.primaryUser = "neic"; }];
       };
       "mdsc" = nix-darwin.lib.darwinSystem {
-        modules = shared-modules ++ [ ./scalgo.nix ];
+        modules = shared-modules ++ [{ system.primaryUser = "md"; }];
       };
     };
   };
