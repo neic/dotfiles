@@ -108,6 +108,7 @@
       unstable.ntfy-sh
       openssh
       rsync
+      sshfs # needs the macfuse cask
       wget
 
       # Archiving
@@ -156,6 +157,7 @@
       "gramps" # nixpkg does not include .app
       "home-assistant"
       "little-snitch" # nixpkg not build for darwin
+      "macfuse" # kernel extension; needed by sshfs
       "nextcloud" # nixpkg not build for darwin
       "qgis" # is broken in nixpkgs https://github.com/NixOS/nixpkgs/issues/514179
       "spotify" # Download often breaks in nixpkgs
